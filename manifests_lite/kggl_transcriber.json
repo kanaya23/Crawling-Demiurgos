@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "kggl-transcriber",
+  "name": "kggl-Transcriber (Lite)",
+  "version": "2.0.0-lite",
+  "category": "Audio & Speech",
+  "summary": "Single-T4 FP16 speech-to-text with batched inference and asynchronous jobs",
+  "description": "Whisper large-v3-turbo in native float16 on a single Tesla T4 (15 GB VRAM). Transcribes lectures and recordings into timestamped text, SRT subtitles and an academic briefing with low host RAM usage.",
+  "badges": ["Whisper large-v3-turbo", "Single T4", "FP16", "Async jobs"],
+  "art": {"style": "unicode_blocks", "plate": "tool_transcriber_hermes", "file": "/static/art/tool_transcriber_hermes.png", "columns": 140},
+  "ui": {"eyebrow": "01 // SPEECH (LITE)", "accent": "paper"},
+  "vram_gb": 4,
+  "install": {
+    "python_modules": ["faster_whisper", "av", "fastapi", "uvicorn", "python_multipart", "yt_dlp", "gdown", "requests", "pydantic"],
+    "pip_packages": ["faster-whisper>=1.0.0", "av", "fastapi", "uvicorn", "python-multipart", "yt-dlp", "gdown", "requests", "pydantic"],
+    "git": [],
+    "weights": []
+  },
+  "runtime": {
+    "source_dir": "tools/kggl-Transcriber",
+    "entrypoint": "server_app.py",
+    "args": ["--port", "{port}"],
+    "preferred_port": 8101,
+    "health_path": "/api/status",
+    "ready_timeout_sec": 45,
+    "pythonpath": ["{source_dir}", "{workspace_dir}"],
+    "env": {
+      "DEMIURGOS_LITE": "1",
+      "WHISPER_MODEL_SIZE": "large-v3-turbo",
+      "WHISPER_BATCH_SIZE": "8"
+    },
+    "preflight": [{"kind": "command", "name": "ffmpeg"}]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "voice-cloner-soli",
+  "name": "Voice Studio (SoLi)",
+  "version": "2.0.0-lite",
+  "category": "Audio & Voice",
+  "summary": "Single-T4 voice cloning, audio stem separation, voice conversion, and video remix studio",
+  "description": "Zero-shot voice cloning (OmniVoice), vocal/stem isolation (BS-RoFormer + ClearerVoice), voice conversion (Seed-VC v2 / Chatterbox), and video audio remixing with built-in Colab idle-GPU eviction protection.",
+  "badges": ["SoLi-optimized", "OmniVoice", "Seed-VC v2", "Idle GPU Guard"],
+  "art": {"style": "unicode_blocks", "plate": "tool_transcriber_hermes", "file": "/static/art/tool_transcriber_hermes.png", "columns": 140},
+  "ui": {"eyebrow": "03 // VOICE STUDIO (LITE)", "accent": "paper"},
+  "vram_gb": 8,
+  "install": {
+    "python_modules": ["fastapi", "uvicorn", "python_multipart", "aiofiles", "soundfile", "numpy", "pydantic"],
+    "pip_packages": ["fastapi>=0.115", "uvicorn[standard]>=0.32", "python-multipart", "aiofiles", "soundfile", "numpy", "pydantic"],
+    "git": [],
+    "weights": []
+  },
+  "runtime": {
+    "source_dir": "tools/voice-cloner-soli",
+    "entrypoint": "server.py",
+    "args": ["--port", "{port}"],
+    "preferred_port": 8103,
+    "health_path": "/api/health",
+    "ready_timeout_sec": 45,
+    "pythonpath": ["{source_dir}", "{workspace_dir}"],
+    "env": {
+      "DEMIURGOS_LITE": "1",
+      "STUDIO_GPU_SLOT": "0"
+    },
+    "preflight": [{"kind": "command", "name": "ffmpeg"}]
+  }
+}

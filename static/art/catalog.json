@@ -1,0 +1,465 @@
+{
+  "generated_at": 1794448330.7375612,
+  "source": "Arts",
+  "styles": [
+    {
+      "id": "classic",
+      "label": "Classic ASCII",
+      "palette": "@%#*+=-:.",
+      "note": "Standard 7-bit punctuation for maximum compatibility."
+    },
+    {
+      "id": "cyber_matrix",
+      "label": "Cyber Matrix",
+      "palette": "&$Xx+;:.",
+      "note": "High-contrast matrix characters for a wireframe read."
+    },
+    {
+      "id": "unicode_blocks",
+      "label": "Unicode Blocks",
+      "palette": "█▓▒░",
+      "note": "Code-page shade blocks with volumetric shading."
+    },
+    {
+      "id": "math_circuit",
+      "label": "Math Circuit",
+      "palette": "+-×÷=≠≈∞√π",
+      "note": "Operators and symbols for a graph-theory read."
+    },
+    {
+      "id": "directional_vectors",
+      "label": "Directional Vectors",
+      "palette": "↑↗→↘↓↙←↖",
+      "note": "Arrow vectors tracing a crawler's path."
+    },
+    {
+      "id": "minimalist",
+      "label": "Minimalist Dots",
+      "palette": "#+-.",
+      "note": "Understated glyphs for quiet headers."
+    },
+    {
+      "id": "solid_silhouette",
+      "label": "Solid Silhouette",
+      "palette": "█",
+      "note": "Monolithic block silhouette."
+    },
+    {
+      "id": "alphanumeric",
+      "label": "Alphanumeric Code",
+      "palette": "A-Za-z0-9",
+      "note": "Raw memory-dump density."
+    },
+    {
+      "id": "dithered_floyd_steinberg",
+      "label": "Floyd-Steinberg",
+      "palette": "@%#*+=-:.",
+      "note": "Error-diffusion halftone for tonal transitions."
+    }
+  ],
+  "sizes": [
+    38,
+    70,
+    100,
+    140
+  ],
+  "plates": [
+    {
+      "id": "classic-38w",
+      "style": "classic",
+      "label": "Classic ASCII",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_classic_38w.png",
+      "source_sha256": "366a2f591ec873088edf4b81c35de9de20051b09481cd0bd3931044b166f2c6f",
+      "ascii": "/static/art/ascii/classic_38w.txt"
+    },
+    {
+      "id": "classic-70w",
+      "style": "classic",
+      "label": "Classic ASCII",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_classic_70w.png",
+      "source_sha256": "0f5327e78a1871b48797ed5a6e2f6ddadee14d68ffbb974fe1c4bb0c6088668e",
+      "ascii": "/static/art/ascii/classic_70w.txt"
+    },
+    {
+      "id": "classic-100w",
+      "style": "classic",
+      "label": "Classic ASCII",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_classic_100w.png",
+      "source_sha256": "c042bceae9d603d6cd143b29f5d8287891145030f257fd004e3ebc59da05eeee",
+      "ascii": null
+    },
+    {
+      "id": "classic-140w",
+      "style": "classic",
+      "label": "Classic ASCII",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_classic_140w.png",
+      "source_sha256": "6b986c41b864849258bab0ee97a1d75e1f13a1fbe17a6237b2f353a9416aa702",
+      "ascii": null
+    },
+    {
+      "id": "cyber_matrix-38w",
+      "style": "cyber_matrix",
+      "label": "Cyber Matrix",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_cyber_matrix_38w.png",
+      "source_sha256": "84c4806c908cd0aa6ee7f70ba938530457543bc86c566de64354c94bf6b140ee",
+      "ascii": "/static/art/ascii/cyber_matrix_38w.txt"
+    },
+    {
+      "id": "cyber_matrix-70w",
+      "style": "cyber_matrix",
+      "label": "Cyber Matrix",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_cyber_matrix_70w.png",
+      "source_sha256": "0db6dd3d4aea2f0b65c345c132643f168cd1065730c7757411df65a556be3e05",
+      "ascii": "/static/art/ascii/cyber_matrix_70w.txt"
+    },
+    {
+      "id": "cyber_matrix-100w",
+      "style": "cyber_matrix",
+      "label": "Cyber Matrix",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_cyber_matrix_100w.png",
+      "source_sha256": "a7e1d7397acbc4e2f0325cd9b0567f9f361747bcee9573ce900f864f8922e751",
+      "ascii": null
+    },
+    {
+      "id": "cyber_matrix-140w",
+      "style": "cyber_matrix",
+      "label": "Cyber Matrix",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_cyber_matrix_140w.png",
+      "source_sha256": "479d22fd3fb4388972e02f37522aae4c6f5b9faddb222013835e195dd7695943",
+      "ascii": null
+    },
+    {
+      "id": "unicode_blocks-38w",
+      "style": "unicode_blocks",
+      "label": "Unicode Blocks",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_unicode_blocks_38w.png",
+      "source_sha256": "1c0f366907ba35b5f653dc6d1212c81a320b59baf51521deab2905de4798c0b9",
+      "ascii": "/static/art/ascii/unicode_blocks_38w.txt"
+    },
+    {
+      "id": "unicode_blocks-70w",
+      "style": "unicode_blocks",
+      "label": "Unicode Blocks",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_unicode_blocks_70w.png",
+      "source_sha256": "e9a9de8bd43dc4266e846687bb34229fedb4eda06fbc429ca162e1933c167cad",
+      "ascii": "/static/art/ascii/unicode_blocks_70w.txt"
+    },
+    {
+      "id": "unicode_blocks-100w",
+      "style": "unicode_blocks",
+      "label": "Unicode Blocks",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_unicode_blocks_100w.png",
+      "source_sha256": "eed13b02c993db7339adb55c72e12daa4edfb2e134d6f7c1c3cf65f108031320",
+      "ascii": null
+    },
+    {
+      "id": "unicode_blocks-140w",
+      "style": "unicode_blocks",
+      "label": "Unicode Blocks",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_unicode_blocks_140w.png",
+      "source_sha256": "8aeefa031e041ab62d4dfb927a96f9ac65a1e73d6f1a275dfc07fc2168449732",
+      "ascii": null
+    },
+    {
+      "id": "math_circuit-38w",
+      "style": "math_circuit",
+      "label": "Math Circuit",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_math_circuit_38w.png",
+      "source_sha256": "bd7d9392c5bd5535f17f37b0bbafe36d578de64694df9b7cdc07776906b6815b",
+      "ascii": "/static/art/ascii/math_circuit_38w.txt"
+    },
+    {
+      "id": "math_circuit-70w",
+      "style": "math_circuit",
+      "label": "Math Circuit",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_math_circuit_70w.png",
+      "source_sha256": "05e672a795bcc13ed79e7c58dc40a0d9cc4c63fb98fdbf30e6e5d1fdb1101c18",
+      "ascii": "/static/art/ascii/math_circuit_70w.txt"
+    },
+    {
+      "id": "math_circuit-100w",
+      "style": "math_circuit",
+      "label": "Math Circuit",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_math_circuit_100w.png",
+      "source_sha256": "959326953889f47e1228e994839e2cdce956c8ad623bb50804c67c602bcc9bba",
+      "ascii": null
+    },
+    {
+      "id": "math_circuit-140w",
+      "style": "math_circuit",
+      "label": "Math Circuit",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_math_circuit_140w.png",
+      "source_sha256": "ff171ba15ef760e18293d1c21c1d3e8e40b5f38c0caf87c83f9ad1d939fb9a8a",
+      "ascii": null
+    },
+    {
+      "id": "directional_vectors-38w",
+      "style": "directional_vectors",
+      "label": "Directional Vectors",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_directional_vectors_38w.png",
+      "source_sha256": "d97b85dc1950784569c073c82e8a2d382482d076f4ef5392f8758bb0b148a821",
+      "ascii": "/static/art/ascii/directional_vectors_38w.txt"
+    },
+    {
+      "id": "directional_vectors-70w",
+      "style": "directional_vectors",
+      "label": "Directional Vectors",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_directional_vectors_70w.png",
+      "source_sha256": "a58964d9f85e432d31562d8a36b23f31147b2ecac1ed0eb40a03e68dc16cb02c",
+      "ascii": "/static/art/ascii/directional_vectors_70w.txt"
+    },
+    {
+      "id": "directional_vectors-100w",
+      "style": "directional_vectors",
+      "label": "Directional Vectors",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_directional_vectors_100w.png",
+      "source_sha256": "6eb2cf9a7f67a897e73603f9e8efbdcd70b21e81ba67b1d296c12b2aba56cb5a",
+      "ascii": null
+    },
+    {
+      "id": "directional_vectors-140w",
+      "style": "directional_vectors",
+      "label": "Directional Vectors",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_directional_vectors_140w.png",
+      "source_sha256": "fa9721e006fdf98778408885b72bac1abd400fb0ca3483a762eeec624b17c532",
+      "ascii": null
+    },
+    {
+      "id": "minimalist-38w",
+      "style": "minimalist",
+      "label": "Minimalist Dots",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_minimalist_38w.png",
+      "source_sha256": "ec6aa54c05b22fa65efa391caf2eb07439f340ef7e5b1431206606d4444f54cc",
+      "ascii": "/static/art/ascii/minimalist_38w.txt"
+    },
+    {
+      "id": "minimalist-70w",
+      "style": "minimalist",
+      "label": "Minimalist Dots",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_minimalist_70w.png",
+      "source_sha256": "2b6f2eb0eda9e92166a2e11a0f18a6358d22969618dfb9a1792d9169836920df",
+      "ascii": "/static/art/ascii/minimalist_70w.txt"
+    },
+    {
+      "id": "minimalist-100w",
+      "style": "minimalist",
+      "label": "Minimalist Dots",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_minimalist_100w.png",
+      "source_sha256": "06ed39158550f1aca6498fb78fc21c8790374afea706a27636ca9350294ca7d6",
+      "ascii": null
+    },
+    {
+      "id": "minimalist-140w",
+      "style": "minimalist",
+      "label": "Minimalist Dots",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_minimalist_140w.png",
+      "source_sha256": "ab4c37fddaad877d31b7735bf0794c6fc75e581fcc99b3f385caef60aeec5bae",
+      "ascii": null
+    },
+    {
+      "id": "solid_silhouette-38w",
+      "style": "solid_silhouette",
+      "label": "Solid Silhouette",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_solid_silhouette_38w.png",
+      "source_sha256": "84eb282fdb034742375e4ca8f800163ffdcb1a236491320abf6e3c7e19f55301",
+      "ascii": "/static/art/ascii/solid_silhouette_38w.txt"
+    },
+    {
+      "id": "solid_silhouette-70w",
+      "style": "solid_silhouette",
+      "label": "Solid Silhouette",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_solid_silhouette_70w.png",
+      "source_sha256": "a9cd221aafe340d80b19c3a4df247bc91f828e8dae0d388c301d5f218294cec5",
+      "ascii": "/static/art/ascii/solid_silhouette_70w.txt"
+    },
+    {
+      "id": "solid_silhouette-100w",
+      "style": "solid_silhouette",
+      "label": "Solid Silhouette",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_solid_silhouette_100w.png",
+      "source_sha256": "e607cbe3bc6dce95865882224b0e77fda4d87aafd0a0e3130490fe936f0770aa",
+      "ascii": null
+    },
+    {
+      "id": "solid_silhouette-140w",
+      "style": "solid_silhouette",
+      "label": "Solid Silhouette",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_solid_silhouette_140w.png",
+      "source_sha256": "05dcb18dbd10d70713a738f8f158c2a9ea6d527701a5e4dd340216ee1bc6e528",
+      "ascii": null
+    },
+    {
+      "id": "alphanumeric-38w",
+      "style": "alphanumeric",
+      "label": "Alphanumeric Code",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_alphanumeric_38w.png",
+      "source_sha256": "04f44d1595465c072b8cfc166efb41d93903da0704fef9e2fd6d13a58bee612e",
+      "ascii": "/static/art/ascii/alphanumeric_38w.txt"
+    },
+    {
+      "id": "alphanumeric-70w",
+      "style": "alphanumeric",
+      "label": "Alphanumeric Code",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_alphanumeric_70w.png",
+      "source_sha256": "cc3c71a32123106b984c9e9fa4b7f82d2d1ead3310688cc2a2fdd0108d76c7b5",
+      "ascii": "/static/art/ascii/alphanumeric_70w.txt"
+    },
+    {
+      "id": "alphanumeric-100w",
+      "style": "alphanumeric",
+      "label": "Alphanumeric Code",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_alphanumeric_100w.png",
+      "source_sha256": "729f8997d0ed62f85c624fb9191e1dcc36f3f3824195e378fe74a8c81dca5228",
+      "ascii": null
+    },
+    {
+      "id": "alphanumeric-140w",
+      "style": "alphanumeric",
+      "label": "Alphanumeric Code",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_alphanumeric_140w.png",
+      "source_sha256": "175a838f935fff41f0fa9aee57ed9f1ff8faddbf9e1ba01327c691c8b75ea3f4",
+      "ascii": null
+    },
+    {
+      "id": "dithered_floyd_steinberg-38w",
+      "style": "dithered_floyd_steinberg",
+      "label": "Floyd-Steinberg",
+      "columns": 38,
+      "width": 250,
+      "height": 240,
+      "file": "/static/art/crawler_dithered_floyd_steinberg_38w.png",
+      "source_sha256": "b6be8a2300fea9a4745497b3afbe7b46f7c396a5f8e4654233dc38d707072b95",
+      "ascii": "/static/art/ascii/dithered_floyd_steinberg_38w.txt"
+    },
+    {
+      "id": "dithered_floyd_steinberg-70w",
+      "style": "dithered_floyd_steinberg",
+      "label": "Floyd-Steinberg",
+      "columns": 70,
+      "width": 461,
+      "height": 456,
+      "file": "/static/art/crawler_dithered_floyd_steinberg_70w.png",
+      "source_sha256": "d45e475ca4e2ad82b533234d57b8ceffb73bf587922de0e26df6c0c0a5bd610d",
+      "ascii": "/static/art/ascii/dithered_floyd_steinberg_70w.txt"
+    },
+    {
+      "id": "dithered_floyd_steinberg-100w",
+      "style": "dithered_floyd_steinberg",
+      "label": "Floyd-Steinberg",
+      "columns": 100,
+      "width": 659,
+      "height": 660,
+      "file": "/static/art/crawler_dithered_floyd_steinberg_100w.png",
+      "source_sha256": "132d909e841a257bfaccecded851b50f03fca7c087a1f5a5dcb00aba6eda1352",
+      "ascii": null
+    },
+    {
+      "id": "dithered_floyd_steinberg-140w",
+      "style": "dithered_floyd_steinberg",
+      "label": "Floyd-Steinberg",
+      "columns": 140,
+      "width": 923,
+      "height": 924,
+      "file": "/static/art/crawler_dithered_floyd_steinberg_140w.png",
+      "source_sha256": "8d191ca7b4e9a701426305d8fba2f49cd533eeff2697e5bf45c4d28aa2b388c3",
+      "ascii": null
+    }
+  ],
+  "ascii_files": 18
+}

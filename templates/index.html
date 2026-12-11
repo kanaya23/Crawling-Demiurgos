@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DemiUrgos: One Notebook, One GPU Slot</title>
+  <meta name="application-name" content="DEMIURGOS">
+  <meta name="description" content="Expandable multi-model AI workstation on Tesla T4 GPUs, served through one supervised Cloudflare tunnel.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('demiurgos-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&family=Roboto+Flex:opsz,wght@8..144,400..700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/demiurgos.css?v=__VERSION__">
+  <link rel="stylesheet" href="/static/css/landing.css?v=__VERSION__">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=__VERSION__">
+</head>
+<body id="top">
+
+<header class="masthead" id="masthead">
+  <div class="masthead__grid">
+    <a class="masthead__brand" href="#top" aria-label="DemiUrgos, back to top">
+      <span class="brand__word" id="brand-word">DemiUrgos</span>
+    </a>
+
+    <nav class="masthead__nav" aria-label="Primary">
+      <a class="masthead__link" href="#catalog">Catalog</a>
+      <a class="masthead__link" href="#telemetry">Telemetry</a>
+      <button class="masthead__link" id="nav-fs" type="button">Filesystem</button>
+      <button class="masthead__link" id="nav-system" type="button">System</button>
+    </nav>
+
+    <div class="masthead__status">
+      <button class="btn btn--tonal btn--compact masthead__back" id="btn-back-catalog" type="button" title="Return to inventory">
+        <span class="ms ms--sm" aria-hidden="true">arrow_back</span>
+        <span>Inventory</span>
+      </button>
+      <button class="slot-chip" id="slot-chip" type="button" title="Active slot status" hidden>
+        <span class="slot-chip__dot" aria-hidden="true"></span>
+        <span id="slot-text">Slot active</span>
+      </button>
+      <button class="tunnel-chip" id="tunnel-chip" type="button" title="Open system diagnostics" hidden>
+        <span class="tunnel-chip__dot" aria-hidden="true"></span>
+        <span id="tunnel-text">Tunnel</span>
+      </button>
+      <button class="btn btn--ghost btn--compact btn--danger-text masthead__evict" id="btn-evict" type="button" title="Terminate active slot process">Evict</button>
+      <button class="icon-btn icon-btn--tonal" id="btn-theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <span class="ms" id="theme-toggle-icon" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero__inner">
+      <div class="hero__copy">
+        <div class="hero__edition-row" data-reveal>
+          <span class="hero__eyebrow" id="hero-eyebrow">DemiUrgos Lite</span>
+        </div>
+        <h1 class="display display--hero" id="hero-title" data-reveal>One notebook. Every instrument.</h1>
+        <p class="hero__lede" id="hero-lede" data-reveal>Voice, speech, and image restoration instruments on a single GPU.</p>
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--paper" href="#catalog">
+            <span>Browse instruments</span>
+            <span class="ms ms--sm" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+        <div class="hero__linkbar" id="hero-linkbar" data-reveal hidden>
+          <div class="hero__linkbar-row">
+            <span class="label label-dim">Endpoint</span>
+            <code class="hero__linkbar-url" id="hero-tunnel-note"></code>
+            <button class="btn btn--tonal btn--micro" id="hero-copy-tunnel" type="button" hidden>Copy URL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVENTORY (CATALOG) -->
+  <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <h2 class="display display--section" id="catalog-title">Instruments</h2>
+        </div>
+      </div>
+      <div class="tool-grid" id="tool-grid"></div>
+      <noscript><p class="catalog-empty">JavaScript is required to launch instruments.</p></noscript>
+    </div>
+  </section>
+
+  <!-- HARDWARE TELEMETRY -->
+  <section class="telemetry" id="telemetry" aria-labelledby="telemetry-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <h2 class="display display--section" id="telemetry-title">Resources</h2>
+        </div>
+      </div>
+      <div class="telemetry__grid">
+        <article class="telemetry-card" data-reveal>
+          <div class="telemetry-card__head">
+            <div>
+              <span class="protocol__number">GPU 0</span>
+              <h3 class="protocol__title" id="card-gpu-0-title">GPU</h3>
+            </div>
+            <span class="telemetry-card__icon" aria-hidden="true"><span class="ms">memory</span></span>
+          </div>
+          <div class="telemetry-card__row">
+            <div><span class="label label-dim">Utilization</span><b class="telemetry-stat" id="card-gpu-0-util">--%</b></div>
+            <div><span class="label label-dim">Temperature</span><b class="telemetry-stat" id="card-gpu-0-temp">--°C</b></div>
+          </div>
+          <div class="telemetry-card__vram">
+            <div class="telemetry-card__vram-head"><span class="label label-dim">VRAM</span><b id="card-gpu-0-vram">-- / -- GB</b></div>
+            <div class="meter-bar"><div class="meter-fill" id="card-gpu-0-fill"></div></div>
+          </div>
+          <p class="label label-dim" id="card-gpu-0-name">Tesla T4</p>
+        </article>
+
+        <article class="telemetry-card" data-reveal>
+          <div class="telemetry-card__head">
+            <div>
+              <span class="protocol__number" id="card-gpu-1-eyebrow">GPU 1</span>
+              <h3 class="protocol__title" id="card-gpu-1-title">Secondary</h3>
+            </div>
+            <span class="telemetry-card__icon" aria-hidden="true"><span class="ms" id="card-gpu-1-icon">developer_board</span></span>
+          </div>
+          <div class="telemetry-card__row">
+            <div><span class="label label-dim" id="card-gpu-1-lbl-a">Utilization</span><b class="telemetry-stat" id="card-gpu-1-util">--%</b></div>
+            <div><span class="label label-dim" id="card-gpu-1-lbl-b">Temperature</span><b class="telemetry-stat" id="card-gpu-1-temp">--°C</b></div>
+          </div>
+          <div class="telemetry-card__vram">
+            <div class="telemetry-card__vram-head"><span class="label label-dim" id="card-gpu-1-lbl-bar">VRAM</span><b id="card-gpu-1-vram">-- / -- GB</b></div>
+            <div class="meter-bar"><div class="meter-fill" id="card-gpu-1-fill"></div></div>
+          </div>
+          <p class="label label-dim" id="card-gpu-1-name">Tesla T4</p>
+        </article>
+
+        <article class="telemetry-card" data-reveal>
+          <div class="telemetry-card__head">
+            <div>
+              <span class="protocol__number">Memory</span>
+              <h3 class="protocol__title" id="card-ram-title">Host RAM</h3>
+            </div>
+            <span class="telemetry-card__icon" aria-hidden="true"><span class="ms">storage</span></span>
+          </div>
+          <div class="telemetry-card__row">
+            <div><span class="label label-dim">Utilization</span><b class="telemetry-stat" id="card-ram-util">--%</b></div>
+            <div><span class="label label-dim">Available</span><b class="telemetry-stat" id="card-ram-free">-- GB</b></div>
+          </div>
+          <div class="telemetry-card__vram">
+            <div class="telemetry-card__vram-head"><span class="label label-dim">RAM</span><b id="card-ram-val">-- / -- GB</b></div>
+            <div class="meter-bar"><div class="meter-fill" id="card-ram-fill"></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="colophon">
+  <div class="shell">
+    <div class="colophon__meta">
+      <span class="label label-dim">DemiUrgos <span id="footer-version">v__VERSION__</span></span>
+      <span class="colophon__status" id="colophon-status" hidden><i class="colophon__dot" aria-hidden="true"></i><span id="colophon-status-text">Reconnecting...</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__header">
+      <span class="label" id="drawer-category">Workstation tool</span>
+      <button class="drawer__close" id="drawer-close" type="button" aria-label="Close drawer">
+        <span class="ms ms--sm" aria-hidden="true">close</span>
+        <span>Close</span>
+      </button>
+    </div>
+    <div class="drawer__scroll">
+      <div>
+        <div class="drawer__title-row">
+          <div>
+            <span class="label label-dim" id="drawer-version">v--</span>
+            <h2 class="drawer__title" id="drawer-title">Tool</h2>
+          </div>
+          <span class="badge" id="drawer-status">--</span>
+        </div>
+        <p class="drawer__summary" id="drawer-summary"></p>
+      </div>
+      <p class="drawer__desc" id="drawer-desc"></p>
+      <div class="drawer__section">
+        <div class="drawer__section-head">
+          <span class="label">Specification</span>
+          <span class="label label-dim" id="drawer-port-label">Port --</span>
+        </div>
+        <div class="spec-grid" id="drawer-specs"></div>
+      </div>
+      <div class="drawer__section">
+        <div class="drawer__section-head">
+          <span class="label">Environment</span>
+          <span class="label label-dim" id="drawer-probe">Checking</span>
+        </div>
+        <div class="install-steps" id="drawer-steps"></div>
+      </div>
+      <div id="drawer-notice"></div>
+      <div class="drawer__actions">
+        <button class="btn btn--paper" id="drawer-action" type="button">Install</button>
+        <button class="btn btn--ghost" id="drawer-secondary" type="button" style="display:none;">Cancel install</button>
+        <button class="btn btn--danger" id="drawer-evict" type="button" style="display:none;">Evict slot</button>
+      </div>
+      <div class="progress-panel" id="drawer-progress" style="display:none;">
+        <div class="progress-header">
+          <span class="label" id="drawer-progress-phase">Initializing</span>
+          <span class="label" id="drawer-progress-pct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="drawer-progress-fill"></div></div>
+      </div>
+
+      <details class="drawer__log-details" id="drawer-log-details">
+        <summary class="drawer__log-summary">
+          <span>Install &amp; runtime logs</span>
+          <span class="ms ms--sm drawer__log-chevron" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="terminal drawer__terminal">
+          <div class="terminal__bar">
+            <div class="terminal__tabs" role="tablist" aria-label="Log source">
+              <button class="terminal__tab is-active" id="drawer-log-tab-sse" type="button" role="tab" aria-selected="true">Install log</button>
+              <button class="terminal__tab" id="drawer-log-tab-runtime" type="button" role="tab" aria-selected="false">Runtime log</button>
+            </div>
+            <button class="btn btn--ghost btn--micro" id="drawer-log-refresh" type="button" style="display:none;">Refresh</button>
+          </div>
+          <div class="terminal__body is-empty" id="drawer-log">No log output yet.</div>
+        </div>
+      </details>
+
+      <div class="drawer__footer">
+        <button class="text-link" id="drawer-workfolder" type="button">
+          <span class="ms ms--sm" aria-hidden="true">folder_open</span>
+          <span>Open workfolder</span>
+        </button>
+        <button class="text-link" id="drawer-diagnostics" type="button">
+          <span class="ms ms--sm" aria-hidden="true">monitoring</span>
+          <span>System diagnostics</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- FILESYSTEM -->
+<div class="modal-backdrop" id="filesystem" aria-hidden="true">
+  <div class="modal modal--fs" role="dialog" aria-modal="true" aria-labelledby="fs-title">
+    <div class="modal__header">
+      <div class="fs-modal__title-row">
+        <span class="label" id="fs-title">Workfolders</span>
+        <span class="label label-dim mono" id="fs-base-path">~/tmp/Workfolder</span>
+      </div>
+      <div class="diag-actions">
+        <button class="btn btn--tonal btn--micro" id="fs-refresh" type="button">Refresh</button>
+        <button class="modal__close" id="fs-close" type="button">
+          <span class="ms ms--sm" aria-hidden="true">close</span>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+    <div class="modal__body fs-modal__body">
+      <div class="fs-workbench">
+        <aside class="fs-sidebar">
+          <div class="fs-sidebar__head">
+            <span class="label">Folders</span>
+            <span class="label label-dim" id="fs-total-summary">-- files</span>
+          </div>
+          <div class="fs-folder-list" id="fs-folder-list">
+            <div class="notice is-info">Loading folders...</div>
+          </div>
+        </aside>
+
+        <section class="fs-main">
+          <div class="fs-main__header">
+            <div>
+              <span class="label label-dim">Active folder</span>
+              <h3 class="fs-active-folder-title" id="fs-active-folder-name">shared</h3>
+            </div>
+            <div class="fs-folder-controls">
+              <input class="tech-input fs-search" id="fs-search" type="search" placeholder="Filter files..." aria-label="Filter files in workfolder">
+              <div class="fs-folder-stats" id="fs-active-folder-stats">
+                <span class="badge" id="fs-active-folder-count">0 files</span>
+                <span class="label label-dim mono" id="fs-active-folder-size">0 B</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fs-preview" id="fs-preview" hidden>
+            <div class="fs-preview__bar">
+              <span class="label" id="fs-preview-name">Preview</span>
+              <button class="btn btn--ghost btn--micro" id="fs-preview-close" type="button">Close preview</button>
+            </div>
+            <div class="fs-preview__body" id="fs-preview-body"></div>
+          </div>
+
+          <div class="fs-dropzone" id="fs-dropzone" tabindex="0" role="button" aria-label="Upload files into active workfolder">
+            <input type="file" id="fs-file-input" multiple style="display:none">
+            <div class="fs-dropzone__content">
+              <span class="ms fs-dropzone__icon" aria-hidden="true">upload_file</span>
+              <span class="fs-dropzone__prompt">Drop files here or click to upload</span>
+              <span class="label label-dim mono" id="fs-upload-target-label">Target: /shared/</span>
+            </div>
+            <div class="progress-panel" id="fs-upload-progress" style="display:none;">
+              <div class="progress-header">
+                <span class="label" id="fs-upload-phase">Uploading...</span>
+                <span class="label" id="fs-upload-pct">0%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="fs-upload-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="fs-table-wrap">
+            <div class="fs-file-head">
+              <span class="fs-col-name">Name</span>
+              <span class="fs-col-size">Size</span>
+              <span class="fs-col-time">Modified</span>
+              <span class="fs-col-actions">Actions</span>
+            </div>
+            <div class="fs-file-list" id="fs-file-list">
+              <div class="fs-empty-state"><span class="label label-dim">No files in this folder.</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGNOSTICS -->
+<div class="modal-backdrop" id="diagnostics" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="diagnostics-title">
+    <div class="modal__header">
+      <span class="label" id="diagnostics-title">System diagnostics</span>
+      <div class="diag-actions">
+        <button class="btn btn--tonal btn--micro" id="diag-refresh" type="button">Refresh</button>
+        <button class="btn btn--ghost btn--micro" id="diag-copy" type="button">Copy JSON</button>
+        <button class="modal__close" id="diagnostics-close" type="button">
+          <span class="ms ms--sm" aria-hidden="true">close</span>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="diag-guard-bar" id="diag-guard-bar">
+        <div class="diag-guard-bar__info">
+          <span class="label">Colab Idle-GPU Guard</span>
+          <span class="label label-dim" id="diag-guard-status">Checking...</span>
+        </div>
+        <div class="diag-guard-bar__controls">
+          <select class="tech-select diag-guard-select" id="diag-guard-workload" aria-label="Idle GPU workload">
+            <option value="auto">Auto (Spectral + PDE)</option>
+            <option value="ml_spectral">ML Spectral (FP16)</option>
+            <option value="math_pde">Math PDE + FFT</option>
+            <option value="monte_carlo">Monte Carlo</option>
+          </select>
+          <button class="btn btn--tonal btn--compact" id="diag-guard-toggle" type="button">Pause</button>
+        </div>
+      </div>
+      <div class="diagnostics" id="diag-body">
+        <div class="diag-card diag-card--wide"><span class="label label-dim">Loading diagnostics...</span></div>
+      </div>
+      <div class="diag-actions">
+        <button class="btn btn--tonal btn--compact" id="diag-tunnel-restart" type="button">Restart tunnel</button>
+        <button class="btn btn--danger btn--compact" id="diag-evict" type="button">Evict active slot</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="modal-backdrop" id="confirm" aria-hidden="true">
+  <div class="modal modal--small" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal__header">
+      <span class="label">Confirm action</span>
+      <button class="modal__close" id="confirm-close" type="button" aria-label="Close">
+        <span class="ms ms--sm" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="modal__body">
+      <h2 class="modal__title" id="confirm-title">Confirm</h2>
+      <p class="modal__text" id="confirm-message"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost btn--compact" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn--danger btn--compact" id="confirm-ok" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSTATION -->
+<div class="workstation-view" id="workstation-view">
+  <div class="workstation-loading is-visible" id="workstation-loading">
+    <div class="workstation-loading__card">
+      <span class="label" id="workstation-loading-label">Starting workspace</span>
+      <h2 class="display display--small" id="workstation-loading-title">Checking tool health...</h2>
+      <div class="workstation-loading__track"><div class="workstation-loading__fill"></div></div>
+      <span class="label label-dim mono" id="workstation-loading-port">--</span>
+    </div>
+  </div>
+  <iframe id="tool-iframe" title="Active DemiUrgos workstation" src="about:blank"></iframe>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+</script>
+<script src="/static/js/art.js?v=__VERSION__"></script>
+<script src="/static/js/demiurgos.js?v=__VERSION__"></script>
+</body>
+</html>

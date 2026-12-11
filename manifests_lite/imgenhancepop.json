@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "id": "imgenhancepop",
+  "name": "IMGenhancePOP (Lite)",
+  "version": "2.0.0-lite",
+  "category": "Vision & Restoration",
+  "summary": "Single-T4 HYPIR 4x diffusion score prior super-resolution studio",
+  "description": "Single-T4 tiled super-resolution in native FP16 (512 px patches). Batch ingestion, asynchronous restoration jobs, forensic parity metrics, a before/after split and a 1:1 inspection lens. Falls back to Lanczos when HYPIR weights are unavailable.",
+  "badges": ["HYPIR SD2.1", "Single T4", "512px Tiled", "Split lens"],
+  "art": {"style": "math_circuit", "plate": "tool_imgenhancepop_sol", "file": "/static/art/tool_imgenhancepop_sol.png", "columns": 140},
+  "ui": {"eyebrow": "02 // RESTORATION (LITE)", "accent": "paper"},
+  "vram_gb": 7,
+  "install": {
+    "python_modules": ["torch", "torchvision", "diffusers", "transformers", "accelerate", "safetensors", "fastapi", "uvicorn", "python_multipart", "skimage", "huggingface_hub", "PIL", "numpy"],
+    "pip_packages": ["torch", "torchvision", "diffusers", "transformers", "accelerate", "safetensors", "fastapi", "uvicorn", "python-multipart", "scikit-image", "huggingface_hub", "pillow", "numpy"],
+    "git": [
+      {"url": "https://github.com/XPixelGroup/HYPIR.git", "dest": "HYPIR"}
+    ],
+    "weights": [
+      {"repo_id": "lxq007/HYPIR", "filename": "HYPIR_sd2.pth", "dest": "weights/HYPIR_sd2.pth", "size_mb": 990}
+    ]
+  },
+  "runtime": {
+    "source_dir": "tools/IMGenhancePOP",
+    "entrypoint": "server.py",
+    "args": ["--port", "{port}"],
+    "preferred_port": 8102,
+    "health_path": "/api/health",
+    "ready_timeout_sec": 60,
+    "pythonpath": ["{workspace_dir}/HYPIR", "{workspace_dir}", "{source_dir}"],
+    "env": {
+      "DEMIURGOS_LITE": "1",
+      "HYPIR_TIMEOUT_SEC": "90",
+      "HYPIR_MAX_PATCH": "512",
+      "HYPIR_MAX_LONG_SIDE": "3072"
+    },
+    "preflight": []
+  }
+}

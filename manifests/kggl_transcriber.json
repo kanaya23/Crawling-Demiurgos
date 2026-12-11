@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "id": "kggl-transcriber",
+  "name": "kggl-Transcriber",
+  "version": "2.0.0",
+  "category": "Audio & Speech",
+  "summary": "Dual-T4 speech-to-text with midpoint split and asynchronous jobs",
+  "description": "Whisper large-v3 in native float16 across both Tesla T4s. Long lectures are split at the midpoint, transcribed in parallel, then merged into timestamped text, SRT subtitles and an academic briefing. Jobs survive the Cloudflare request window.",
+  "badges": ["Whisper large-v3", "Dual T4", "FP16", "Async jobs"],
+  "art": {"style": "unicode_blocks", "plate": "tool_transcriber_hermes", "file": "/static/art/tool_transcriber_hermes.png", "columns": 140},
+  "ui": {"eyebrow": "01 // SPEECH", "accent": "paper"},
+  "vram_gb": 8,
+  "install": {
+    "python_modules": ["faster_whisper", "av", "fastapi", "uvicorn", "python_multipart", "yt_dlp", "gdown", "requests", "pydantic"],
+    "pip_packages": ["faster-whisper>=1.0.0", "av<14", "fastapi", "uvicorn", "python-multipart", "yt-dlp", "gdown", "requests", "pydantic"],
+    "git": [],
+    "weights": []
+  },
+  "runtime": {
+    "source_dir": "tools/kggl-Transcriber",
+    "entrypoint": "server_app.py",
+    "args": ["--port", "{port}"],
+    "preferred_port": 8101,
+    "health_path": "/api/status",
+    "ready_timeout_sec": 45,
+    "pythonpath": ["{source_dir}", "{workspace_dir}"],
+    "env": {},
+    "preflight": [{"kind": "command", "name": "ffmpeg"}]
+  }
+}

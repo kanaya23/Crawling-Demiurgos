@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speech Transcriber // DemiUrgos</title>
+  <script>
+    (function () {
+      function apply(t) {
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+      }
+      try {
+        var s = localStorage.getItem('demiurgos-theme');
+        if (s) apply(s);
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) apply('dark');
+      } catch (e) {}
+      window.addEventListener('message', function (ev) {
+        if (ev.data && ev.data.type === 'demiurgos:theme') apply(ev.data.theme);
+      });
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === 'demiurgos-theme') apply(ev.newValue);
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&family=Roboto+Flex:opsz,wght@8..144,400..700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/demiurgos.css">
+  <link rel="stylesheet" href="assets/transcriber.css?v=2.0.0">
+</head>
+<body class="tool-page">
+  <main class="tool-layout">
+    <aside class="tool-rail">
+      <header class="tool-rail__head">
+        <div>
+          <p class="label">Audio &amp; Speech</p>
+          <h1 class="display display--small">Speech Transcriber</h1>
+        </div>
+        <span class="badge badge--idle" id="status-tag">Standby</span>
+      </header>
+
+      <section class="inst-card">
+        <div class="inst-card__header">
+          <span class="inst-card__title"><span class="ms ms--sm" aria-hidden="true">audio_file</span> Add audio or video</span>
+          <div class="segmented" role="tablist" aria-label="Source mode">
+            <button id="tab-upload" class="is-active" type="button" role="tab" aria-selected="true" aria-controls="pane-upload">Upload</button>
+            <button id="tab-url" type="button" role="tab" aria-selected="false" aria-controls="pane-url">URL</button>
+          </div>
+        </div>
+
+        <div id="pane-upload" role="tabpanel" aria-labelledby="tab-upload">
+          <div id="drop-area" class="dropzone" role="button" tabindex="0" aria-label="Upload audio or video media file">
+            <input type="file" id="file-input" accept="audio/*,video/*" hidden>
+            <span class="ms" aria-hidden="true" style="color:var(--md-sys-color-primary);margin-bottom:4px;">upload_file</span>
+            <p class="label label-bright">Drop audio or video, or click to browse</p>
+            <p class="label label-dim tool-hint">MP4, MKV, WAV, MP3, or M4A</p>
+          </div>
+          <div id="file-badge" class="file-badge" hidden>
+            <span class="label label-bright" id="file-name">--</span>
+            <span class="label label-dim" id="file-size">--</span>
+          </div>
+        </div>
+
+        <div id="pane-url" role="tabpanel" aria-labelledby="tab-url" hidden>
+          <label class="visually-hidden" for="url-input">Source media URL</label>
+          <input type="text" id="url-input" class="tech-input" placeholder="Paste YouTube, Google Drive, or direct media URL" aria-label="Source media URL">
+          <p class="label label-dim tool-hint">Downloads the source on the host before transcribing.</p>
+        </div>
+      </section>
+
+      <section class="inst-card">
+        <div class="inst-card__header">
+          <span class="inst-card__title"><span class="ms ms--sm" aria-hidden="true">tune</span> Transcription settings</span>
+          <span class="badge badge--blue" id="model-badge">Whisper Large-v3</span>
+        </div>
+
+        <div class="field">
+          <label class="label" for="mode-select">GPU strategy</label>
+          <select id="mode-select" class="tech-select">
+            <option value="split">Midpoint split (GPU 0 + GPU 1)</option>
+            <option value="single">Single GPU (GPU 0)</option>
+          </select>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label class="label" for="lang-select">Language</label>
+            <select id="lang-select" class="tech-select">
+              <option value="id">Bahasa Indonesia</option>
+              <option value="en">English</option>
+              <option value="auto">Auto-detect</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="topic-select">Topic domain</label>
+            <select id="topic-select" class="tech-select">
+              <option value="umum">Neutral</option>
+              <option value="matematika">Mathematics</option>
+              <option value="coding">Software</option>
+              <option value="sains">Science</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="custom-topic-wrap" hidden>
+          <label class="label" for="custom-topic">Custom vocabulary</label>
+          <input id="custom-topic" class="tech-input" placeholder="e.g. cell biology, criminal law">
+        </div>
+
+        <details class="tool-disclosure">
+          <summary>Advanced prompt <span class="ms ms--sm" aria-hidden="true">expand_more</span></summary>
+          <div class="tool-disclosure__body">
+            <div class="field">
+              <label class="label" for="initial-prompt">Initial prompt (optional)</label>
+              <input id="initial-prompt" class="tech-input" placeholder="Overrides domain prompt with custom terms">
+            </div>
+          </div>
+        </details>
+
+        <div class="tool-actions">
+          <button class="btn btn--paper" id="btn-start" type="button">
+            <span class="ms ms--sm" aria-hidden="true">play_arrow</span>
+            <span>Start transcription</span>
+          </button>
+          <button class="btn btn--ghost btn--compact" id="btn-cancel" type="button" hidden>Cancel</button>
+        </div>
+
+        <div class="progress-panel" id="progress-panel">
+          <div class="progress-header"><span class="label" id="phase-label">Ready</span><span class="label" id="progress-pct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <div id="notice"></div>
+      </section>
+
+      <section class="inst-card tool-log-card">
+        <details class="tool-disclosure">
+          <summary>
+            <span>Activity log <span class="label label-dim" id="eta-label" style="margin-left:6px;"></span></span>
+            <span class="ms ms--sm" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="tool-disclosure__body">
+            <div class="terminal-tape" id="log">Ready. Add an audio or video source to begin.</div>
+            <pre class="tool-ascii" id="tool-ascii" aria-hidden="true"></pre>
+          </div>
+        </details>
+      </section>
+    </aside>
+
+    <section class="tool-main">
+      <figure class="window tool-window">
+        <div class="window__bar">
+          <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window__title">Output</span>
+          <div class="window__tabs" role="tablist" aria-label="Result format">
+            <button class="window__tab is-active" id="view-txt" type="button" role="tab" aria-selected="true" aria-controls="pane-txt">Transcript</button>
+            <button class="window__tab" id="view-tasks" type="button" role="tab" aria-selected="false" aria-controls="pane-tasks">Tasks</button>
+            <button class="window__tab" id="view-briefing" type="button" role="tab" aria-selected="false" aria-controls="pane-briefing">Briefing</button>
+            <button class="window__tab" id="view-srt" type="button" role="tab" aria-selected="false" aria-controls="pane-srt">Subtitles</button>
+          </div>
+          <div class="window__actions">
+            <button class="btn btn--tonal btn--compact" id="btn-copy-active" type="button" disabled>Copy</button>
+            <button class="btn btn--ghost btn--compact" id="btn-dl-txt" type="button" disabled>.txt</button>
+            <button class="btn btn--ghost btn--compact" id="btn-dl-md" type="button" disabled>.md</button>
+            <button class="btn btn--ghost btn--compact" id="btn-dl-srt" type="button" disabled>.srt</button>
+          </div>
+        </div>
+
+        <div class="window__pane tool-window__pane">
+          <div class="result-meta" id="result-meta">
+            <span class="label label-dim">Your transcript, action items, and subtitles will appear here.</span>
+          </div>
+
+          <div id="pane-txt" class="result-pane" role="tabpanel" aria-labelledby="view-txt">
+            <textarea id="result-txt" class="transcript-box" readonly placeholder="Timestamped transcript will appear here." aria-label="Transcript output"></textarea>
+          </div>
+
+          <div id="pane-tasks" class="result-pane" role="tabpanel" aria-labelledby="view-tasks" hidden>
+            <div id="tasks-list" class="task-list">
+              <p class="label label-dim">No tasks extracted yet.</p>
+            </div>
+          </div>
+
+          <div id="pane-briefing" class="result-pane" role="tabpanel" aria-labelledby="view-briefing" hidden>
+            <textarea id="result-briefing" class="transcript-box" readonly placeholder="Markdown briefing will appear here." aria-label="Briefing output"></textarea>
+          </div>
+
+          <div id="pane-srt" class="result-pane" role="tabpanel" aria-labelledby="view-srt" hidden>
+            <textarea id="result-srt" class="transcript-box" readonly placeholder="SubRip subtitle blocks will appear here." aria-label="SubRip subtitles output"></textarea>
+          </div>
+        </div>
+      </figure>
+    </section>
+  </main>
+
+  <script src="assets/transcriber.js?v=2.0.0"></script>
+</body>
+</html>

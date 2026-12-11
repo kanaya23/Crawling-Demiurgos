@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Enhancer // DemiUrgos</title>
+  <script>
+    (function () {
+      function apply(t) {
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+      }
+      try {
+        var s = localStorage.getItem('demiurgos-theme');
+        if (s) apply(s);
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) apply('dark');
+      } catch (e) {}
+      window.addEventListener('message', function (ev) {
+        if (ev.data && ev.data.type === 'demiurgos:theme') apply(ev.data.theme);
+      });
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === 'demiurgos-theme') apply(ev.newValue);
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&family=Roboto+Flex:opsz,wght@8..144,400..700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/demiurgos.css">
+  <link rel="stylesheet" href="assets/imgenhancepop.css?v=2.0.0">
+</head>
+<body class="tool-page">
+  <main class="tool-layout">
+    <aside class="tool-rail">
+      <header class="tool-rail__head">
+        <div>
+          <p class="label">Vision &amp; Restoration</p>
+          <h1 class="display display--small">IMGenhancePOP</h1>
+        </div>
+        <span class="badge badge--idle" id="status-tag">Standby</span>
+      </header>
+
+      <section class="inst-card">
+        <div class="inst-card__header">
+          <span class="inst-card__title"><span class="ms ms--sm" aria-hidden="true">add_photo_alternate</span> Add images</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="label label-dim" id="file-count">0 files</span>
+            <button class="btn btn--ghost btn--micro" id="btn-clear-files" type="button" hidden>Clear</button>
+          </div>
+        </div>
+        <div id="drop-area" class="dropzone" role="button" tabindex="0" aria-label="Upload images for restoration">
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+          <span class="ms" aria-hidden="true" style="color:var(--md-sys-color-primary);margin-bottom:4px;">upload_file</span>
+          <p class="label label-bright">Drop images, or click to browse</p>
+          <p class="label label-dim tool-hint">PNG, JPG, or WEBP (batch supported)</p>
+        </div>
+        <div class="file-list" id="file-list"></div>
+      </section>
+
+      <section class="inst-card">
+        <div class="inst-card__header">
+          <span class="inst-card__title"><span class="ms ms--sm" aria-hidden="true">auto_fix_high</span> Enhancement settings</span>
+          <span class="badge badge--blue" id="engine-badge">HYPIR</span>
+        </div>
+        <div class="field">
+          <label class="label" for="upscale-select">Scale factor</label>
+          <select id="upscale-select" class="tech-select">
+            <option value="4" selected>4x / 4K Super-Resolution</option>
+            <option value="2">2x / Light Enhancement</option>
+          </select>
+        </div>
+
+        <details class="tool-disclosure">
+          <summary>Advanced tiling &amp; prompt <span class="ms ms--sm" aria-hidden="true">expand_more</span></summary>
+          <div class="tool-disclosure__body">
+            <div class="field-grid">
+              <div class="field">
+                <label class="label" for="patch-select">Patch size</label>
+                <select id="patch-select" class="tech-select">
+                  <option value="512" selected>512 px</option>
+                  <option value="768">768 px</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="stride-select">Overlap stride</label>
+                <select id="stride-select" class="tech-select">
+                  <option value="256" selected>256 px (seamless)</option>
+                  <option value="128">128 px (dense)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="prompt-input">Guidance prompt (optional)</label>
+              <input id="prompt-input" class="tech-input" type="text" placeholder="Leave blank for zero-hallucination prior">
+            </div>
+          </div>
+        </details>
+
+        <div class="tool-actions">
+          <button class="btn btn--paper" id="btn-restore" type="button">
+            <span class="ms ms--sm" aria-hidden="true">auto_awesome</span>
+            <span>Enhance images</span>
+          </button>
+          <button class="btn btn--ghost btn--compact" id="btn-cancel" type="button" hidden>Cancel</button>
+        </div>
+        <div class="progress-panel" id="progress-panel">
+          <div class="progress-header"><span class="label" id="phase-label">Ready</span><span class="label" id="progress-pct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <div id="notice"></div>
+      </section>
+
+      <section class="inst-card tool-log-card">
+        <details class="tool-disclosure">
+          <summary>
+            <span>Activity log <span class="label label-dim" id="eta-label" style="margin-left:6px;"></span></span>
+            <span class="ms ms--sm" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="tool-disclosure__body">
+            <div class="terminal-tape" id="log">Ready. Add an image to begin.</div>
+            <pre class="tool-ascii" id="tool-ascii" aria-hidden="true"></pre>
+          </div>
+        </details>
+      </section>
+    </aside>
+
+    <section class="tool-main">
+      <figure class="window tool-window">
+        <div class="window__bar">
+          <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window__title">Preview</span>
+          <div class="window__tabs" role="tablist" aria-label="Inspection views">
+            <button class="window__tab is-active" id="view-inspect" type="button" role="tab" aria-selected="true" aria-controls="pane-inspect">Inspect</button>
+            <button class="window__tab" id="view-batch" type="button" role="tab" aria-selected="false" aria-controls="pane-batch">Batch</button>
+            <button class="window__tab" id="view-metrics" type="button" role="tab" aria-selected="false" aria-controls="pane-metrics">Metrics</button>
+          </div>
+          <div class="window__actions">
+            <a class="btn btn--tonal btn--compact" id="btn-download-single" href="#" download hidden>Download PNG</a>
+            <a class="btn btn--ghost btn--compact" id="btn-download-zip" href="#" download hidden>Download ZIP</a>
+          </div>
+        </div>
+
+        <div class="window__pane tool-window__pane">
+          <div class="result-meta" id="result-meta"><span class="label label-dim">Drop an image and run enhancement to compare before and after.</span></div>
+
+          <div id="pane-inspect" class="result-pane" role="tabpanel" aria-labelledby="view-inspect">
+            <div class="inspect-empty" id="inspect-empty">
+              <span class="ms ms--lg" aria-hidden="true" style="color:var(--md-sys-color-primary);">compare</span>
+              <p class="display display--small">Before &amp; After Comparison</p>
+              <span class="label label-dim">Upload an image and click Enhance images to inspect the result.</span>
+            </div>
+            <div class="slider-stage" id="slider-stage" hidden>
+              <img id="img-after" alt="Enhanced result">
+              <img id="img-before" alt="Original reference">
+              <span class="stage-tag stage-tag--before" aria-hidden="true">Original</span>
+              <span class="stage-tag stage-tag--after" aria-hidden="true">Enhanced</span>
+              <div class="slider-handle" id="slider-handle" role="slider" tabindex="0" aria-label="Before and after split percentage" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><span>||</span></div>
+              <div class="zoom-lens" id="zoom-lens" hidden></div>
+            </div>
+            <div class="inspect-toolbar" id="inspect-toolbar" hidden>
+              <div class="inspect-toolbar__group">
+                <span class="label label-dim">Split</span>
+                <button class="btn btn--ghost btn--micro" type="button" data-split="0">After 100%</button>
+                <button class="btn btn--ghost btn--micro" type="button" data-split="50">50 / 50</button>
+                <button class="btn btn--ghost btn--micro" type="button" data-split="100">Before 100%</button>
+              </div>
+              <div class="inspect-toolbar__group">
+                <span class="label label-dim">Loupe</span>
+                <button class="btn btn--ghost btn--micro" id="btn-lens-mode" type="button">2.5x</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pane-batch" class="result-pane" role="tabpanel" aria-labelledby="view-batch" hidden>
+            <div class="batch-grid" id="batch-grid">
+              <p class="label label-dim">No batch results yet.</p>
+            </div>
+          </div>
+
+          <div id="pane-metrics" class="result-pane" role="tabpanel" aria-labelledby="view-metrics" hidden>
+            <div class="metrics-wrap">
+              <table class="metric-table" id="metrics-table">
+                <thead><tr><th>Property</th><th>Original</th><th>Enhanced</th><th>Notes</th></tr></thead>
+                <tbody><tr><td colspan="4" class="label label-dim">No enhancement executed yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+  </main>
+
+  <script src="assets/imgenhancepop.js?v=2.0.0"></script>
+</body>
+</html>
